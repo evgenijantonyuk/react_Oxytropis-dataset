@@ -114,21 +114,129 @@ export const REFERENCES = [
     { id: 97, authors: "Ulbrich E.", title: "Additamenta astragalogica.", source: "Botanische Jahrbücher für Systematik, Pflanzengeschichte und Pflanzengeographie", year: 1905, details: "Bd. 35. S. 678. - описанный Ульбрихом на с. 680 Oxytropis holdereri в современной систематике (включая базы данных Kew и Flora of China) признан синонимом Oxytropis falcata Bunge (Остролодочник серповидный).", url: "https://www.biodiversitylibrary.org/page/42874128#page/690/mode/1up" },
     { id: 98, authors: "Vaganov A., Shmakov A., Zaikov V., Zholnerova E., Shalimov A., Belkin D., Batkin A., Kasatkin D., Kosachev P., Antonyuk E., Medvedeva K., Usik N., Gudkova P., Kriuchkova E., Ryzhakova D., Dmitriev D. (2021).", title: "Virtual Herbarium ALTB (South-Siberian Botanical Garden). Occurrence dataset. Version 1.27. Altai State University. doi.org (accessed via GBIF.org on 2026-10-26).", source: "Altai State University. Occurrence dataset", year: 2020, details: "accessed via GBIF.org on 2020-07-28.", url: "https://www.gbif.org/dataset/2dda31ff-f776-452f-9a4b-d5229f6e3494#contacts" },
     { id: 99, authors: "Urgamal, M.", title: "Atlas of the Endemic Vascular Plants of Mongolia.", source: "Ulaanbaatar: Bembi San Press. ", year: 2017, details: "Фото О. ulzijchutagii / O. bungei / O. sutaica. P. 35-36.", url: EndemiVascularPlantsofMongolia },
+    { id: 100, authors: "Серебряков И. Г.", title: "Экологическая морфология растений. Жизненные формы покрытосеменных и хвойных.", source: " ", year: 1962, details: "", url: "https://libcats.org/book/545901" },
+    {
+        id: 101,
+        authors: "Серебряков И. Г.",
+        title: "Жизненные формы высших растений и их изучение.",
+        source: "Полевая геоботаника. — М.; Л.: Наука",
+        year: 1964,
+        details: "Т. 3. С. 146–205.",
+        url: "http://nskhuman.ru/shipunov/biblbook.php?nbook=12642"
+    },
+    {
+        id: 102,
+        authors: "Юрцев Б. А.",
+        title: "Жизненные формы: один из узловых объектов ботаники.",
+        source: "Проблемы экологической морфологии растений. — М.: Наука",
+        year: 1976,
+        details: "Труды МОИП. Т. 42. С. 9–44.",
+        url: "https://books.google.com/books/about/%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B_%D1%8D%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA.html?id=4RY30gEACAAJ"
+    },
+    {
+        id: 103,
+        authors: "Хохряков А. П.",
+        title: "Эволюция биоморф растений.",
+        source: "М.: Наука",
+        year: 1981,
+        details: "166 с.",
+        url: "https://www.klex.ru/1a2k"
+    },
+    {
+        id: 104,
+        authors: "Raunkiaer C.",
+        title: "The Life Forms of Plants and Statistical Plant Geography.",
+        source: "Oxford: Clarendon Press",
+        year: 1934,
+        details: "632 p.",
+        url: "https://archive.org/details/in.ernet.dli.2015.84741"
+    },
+    {
+        id: 105,
+        authors: "Körner C.",
+        title: "Alpine Plant Life: Functional Plant Ecology of High Mountain Ecosystems.",
+        source: "Berlin, Heidelberg: Springer",
+        year: 2003,
+        details: "2nd ed. 344 p. DOI: 10.1007/978-3-642-18970-8.",
+        url: "https://www.academia.edu/80441750/Alpine_plant_life_functional_plant_ecology_of_high_mountain_ecosystems_By_Christian_K%C3%B6rner"
+    },
+
+    {
+        id: 106,
+        authors: "Малышев Л. И.",
+        title: "Разнообразие рода остролодка (Oxytropis) в Азиатской России",
+        source: "Turczaninowia",
+        year: 2008,
+        details: "Т. 11, № 3. С. 5–141.",
+        url: "https://cyberleninka.ru/article/n/raznoobrazie-roda-ostrolodka-oxytropis-v-aziatskoy-rossii"
+    },
+
 ];
 
-// --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И СИНХРОНИЗАЦИЯ ССЫЛОК С ИСПРАВЛЕНИЕМ ЛИНТИНГА ---
+// --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ, СОРТИРОВКА И СИНХРОНИЗАЦИЯ ССЫЛОК ---
 function normalize(text) {
-    return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+// Определяем, начинается ли ключ сортировки с кириллицы (русского алфавита)
+function isCyrillicText(text) {
+    const firstLetter = String(text || '').trim().match(/\p{L}/u)?.[0] || '';
+    return /[а-яёА-ЯЁ]/.test(firstLetter);
+}
+
+// Получаем ключ сортировки: автор или заглавие (если автора нет)
+function getSortKey(ref) {
+    return (ref.authors || ref.title || '').trim();
+}
+
+export function sortReferences(references) {
+    return [...references].sort((a, b) => {
+        const keyA = getSortKey(a);
+        const keyB = getSortKey(b);
+
+        const isRusA = isCyrillicText(keyA);
+        const isRusB = isCyrillicText(keyB);
+
+        // 1. Сначала русскоязычные (кириллица), затем иностранные (латиница)
+        if (isRusA !== isRusB) {
+            return isRusA ? -1 : 1;
+        }
+
+        // 2. Внутри одной языковой группы — по алфавиту (без учета регистра и пунктуации)
+        const locale = isRusA ? 'ru' : 'en';
+        const alphaCompare = keyA.localeCompare(keyB, locale, {
+            sensitivity: 'base',
+            ignorePunctuation: true,
+        });
+
+        if (alphaCompare !== 0) {
+            return alphaCompare;
+        }
+
+        // 3. Если автор и начало совпадают — сортируем по году издания (от ранних к поздним)
+        const yearA = Number.parseInt(a.year, 10) || 0;
+        const yearB = Number.parseInt(b.year, 10) || 0;
+        return yearA - yearB;
+    });
 }
 
 export function toCitation(ref) {
     return [ref.authors, ref.title, ref.source, ref.details, ref.year].filter(Boolean).join(' ');
 }
 
-export const REFERENCES_WITH_LINKS = REFERENCES.map((ref) => {
-    const query = [ref.authors, ref.title, ref.source, ref.year].filter(Boolean).join(' ');
-    // Внедрена правильная шаблонная интерполяция со знаком "\$" для устранения "query is unused"
-    const url = ref.url || `https://google.com${encodeURIComponent(query)}`;
-    const searchIndex = normalize([ref.authors, ref.title, ref.source, ref.details, ref.year].filter(Boolean).join(' '));
-    return { ...ref, url, searchIndex };
-});
+export const REFERENCES_WITH_LINKS = sortReferences(
+    REFERENCES.map((ref) => {
+        const query = [ref.authors, ref.title, ref.source, ref.year].filter(Boolean).join(' ');
+        const url = ref.url || `https://google.com{encodeURIComponent(query)}`;
+        const searchIndex = normalize(
+            [ref.authors, ref.title, ref.source, ref.details, ref.year].filter(Boolean).join(' ')
+        );
+        return { ...ref, url, searchIndex };
+    })
+);

@@ -1,19 +1,19 @@
 /* Основной контейнер */
+.oxytropis-container,
+.oxytropis-container *,
+.oxytropis-container *::before,
+.oxytropis-container *::after {
+    box-sizing: border-box;
+}
+
 .oxytropis-container {
     width: 100%;
-    box-sizing: border-box;
     margin: 2rem auto;
     padding: 1.5rem;
     background-color: #f5f5f4; /* stone-50 */
     border-radius: 1rem;
     border: 1px solid #e7e5e4;
     font-family: system-ui, -apple-system, sans-serif;
-}
-
-.oxytropis-container *,
-.oxytropis-container *::before,
-.oxytropis-container *::after {
-    box-sizing: border-box;
 }
 
 /* Шапка */
@@ -24,8 +24,7 @@
 
 .oxytropis-title {
     text-align: center;
-    margin-top: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px 0;
     padding-top: 15px;
     font-weight: 500;
     font-size: 22px;
@@ -93,10 +92,8 @@
 .oxytropis-subtitle {
     font-size: 0.875rem;
     color: #57534e;
-    margin-top: 0.5rem;
-    margin-bottom: 0;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0.5rem auto 0 auto;
+    line-height: 1.5;
 }
 
 /* Табы / Вкладки */
@@ -147,21 +144,18 @@
 }
 
 /* Секция изображения — на всю ширину карточки без обрезки */
-.oxytropis-card .oxytropis-image-wrapper {
+.oxytropis-image-wrapper {
     position: relative;
     overflow: hidden;
     border-radius: 0.5rem;
-    background-color: #f5f5f4;
     width: 100%;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
+    height: auto;
+    background-color: #f5f5f4;
 }
 
-.oxytropis-image-wrapper .oxytropis-img {
-    width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
+.oxytropis-img {
+    width: 100%;
+    height: auto;
     display: block;
     transition: transform 0.5s ease;
 }
@@ -183,7 +177,7 @@
     z-index: 1;
 }
 
-/* Текстовая секция — на всю ширину под фото */
+/* Текстовая секция */
 .oxytropis-info {
     display: flex;
     flex-direction: column;
@@ -265,4 +259,39 @@
     border-radius: 50%;
     margin-right: 0.5rem;
     flex-shrink: 0;
+}
+
+/* Блок списка литературы */
+.oxytropis-references {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    border: 1px solid #e7e5e4;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.oxytropis-references-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #292524;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.75rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f5f5f4;
+}
+
+.oxytropis-references-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.oxytropis-references-item {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #57534e;
 }

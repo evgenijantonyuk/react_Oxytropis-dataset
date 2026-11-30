@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LIFE_FORMS_DATA } from '../data/oxytropisLiveForm.js';
+import { LIFE_FORMS_DATA, REFERENCES_LIST } from '../data/oxytropisLiveForm.js';
 import OxytropisLifeFormsTable from './OxytropisLifeFormsTable.jsx';
 import './OxytropisLifeForms.css';
 
@@ -47,7 +47,7 @@ export default function OxytropisLifeForms() {
                     </button>
                 </h2>
                 <p className="oxytropis-subtitle">
-                    Эволюционные морфологические адаптации остролодочников к выживанию в экстремальных условиях высокогорий, степей и тундр.
+                    Эволюционные морфологические адаптации остролодочников к выживанию в экстремальных условиях высокогорий, степей и тундр (Серебряков, 1962; Пленник, 1976).
                 </p>
             </div>
 
@@ -119,6 +119,22 @@ export default function OxytropisLifeForms() {
                         )}
                     </div>
                 </div>
+            )}
+
+            {/* Список литературы */}
+            {REFERENCES_LIST?.length > 0 && (
+                <section className="oxytropis-references" aria-labelledby="oxytropis-references-heading">
+                    <h4 id="oxytropis-references-heading" className="oxytropis-references-title">
+                        Список литературы
+                    </h4>
+                    <ol className="oxytropis-references-list">
+                        {REFERENCES_LIST.map((ref) => (
+                            <li key={ref.id} className="oxytropis-references-item">
+                                {ref.citation}
+                            </li>
+                        ))}
+                    </ol>
+                </section>
             )}
         </div>
     );

@@ -11,7 +11,7 @@ export default function OxytropisLifeFormsTable({ onClose }) {
                         <span className="oxytropis-title-latin">Остролодочник (Oxytropis)</span>
                     </h3>
                     <p className="oxytropis-table-subtitle">
-                        Морфологические и экологические особенности подушковидных, колючих (иглистых), бесстебельных розеточных и стеблевых форм
+                        Морфологические и экологические особенности подушковидных, колючих (иглистых), бесстебельных розеточных и стеблевых форм (Серебряков, 1962; Пленник, 1976; Положий, 1994)
                     </p>
                 </div>
                 {onClose && (
@@ -77,7 +77,7 @@ export default function OxytropisLifeFormsTable({ onClose }) {
             </div>
 
             <div className="oxytropis-table-footer">
-                Жизненные формы покрытосеменных растений на примере рода <em>Oxytropis</em> DC. (сем. <em>Fabaceae</em>)
+                Жизненные формы покрытосеменных растений на примере рода <em>Oxytropis</em> DC. (сем. <em>Fabaceae</em>). Составлено по: Крылов (1933), Серебряков (1962, 1964), Пленник (1976), Положий (1994), Губанов (1996).
             </div>
         </div>
     );

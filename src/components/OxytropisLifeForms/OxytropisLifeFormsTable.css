@@ -33,6 +33,7 @@
 }
 
 .oxytropis-table-title {
+    text-align: center;
     font-size: 1.125rem;
     font-weight: 600;
     color: #292524;
@@ -44,6 +45,7 @@
     color: #57534e;
     margin: 0;
     line-height: 1.4;
+    text-indent: 2em; /* или например 30px / 5% */
 }
 
 .oxytropis-table-close-btn {
