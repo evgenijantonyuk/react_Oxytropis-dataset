@@ -1,19 +1,30 @@
-import React from "react";
-import { escapeRegExp } from "./utils";
+import React from 'react';
 
-/**
- * Подсвечивает все совпадения `query` внутри `text`.
- * @param {{ text: string, query: string }} props
- */
+function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export default function Highlight({ text, query }) {
-    const q = query.trim();
-    if (!q) return text;
+    const cleanText = String(text ?? '');
+    const tokens = String(query ?? '')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
 
-    const parts = text.split(new RegExp(`(${escapeRegExp(q)})`, "gi"));
-    const lower = q.toLowerCase();
+    if (!tokens.length || !cleanText) {
+        return cleanText;
+    }
+
+    // Учитываем взаимозаменяемость е/ё и подсвечиваем каждое слово/фрагмент запроса
+    const pattern = tokens
+        .map((token) => escapeRegExp(token).replace(/[её]/gi, '[её]'))
+        .join('|');
+
+    const regex = new RegExp(`(${pattern})`, 'gi');
+    const parts = cleanText.split(regex);
 
     return parts.map((part, i) =>
-        part.toLowerCase() === lower ? (
+        i % 2 === 1 ? (
             <mark key={i} className="lit-mark">
                 {part}
             </mark>
