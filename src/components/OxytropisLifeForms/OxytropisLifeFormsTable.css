@@ -1,0 +1,246 @@
+/* Контейнер таблицы */
+.oxytropis-table-wrapper {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    border: 1px solid #e7e5e4;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    animation: fadeInTable 0.25s ease-out;
+}
+
+@keyframes fadeInTable {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Шапка блока таблицы */
+.oxytropis-table-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f5f5f4;
+}
+
+.oxytropis-table-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #292524;
+    margin: 0 0 0.35rem 0;
+}
+
+.oxytropis-table-subtitle {
+    font-size: 0.8125rem;
+    color: #57534e;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.oxytropis-table-close-btn {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    border: 1px solid #e7e5e4;
+    background-color: #f5f5f4;
+    color: #44403c;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.oxytropis-table-close-btn:hover {
+    background-color: #e7e5e4;
+    color: #292524;
+}
+
+/* Горизонтальный скролл на планшетах */
+.oxytropis-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    border: 1px solid #e7e5e4;
+}
+
+/* Сама таблица */
+.oxytropis-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #44403c;
+}
+
+.oxytropis-th-feature,
+.oxytropis-th {
+    background-color: #047857; /* emerald-700 */
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 0.875rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    vertical-align: top;
+}
+
+.oxytropis-th:last-child {
+    border-right: none;
+}
+
+.oxytropis-th-feature {
+    min-width: 150px;
+    background-color: #065f46; /* emerald-800 */
+}
+
+.oxytropis-th {
+    min-width: 210px;
+}
+
+.oxytropis-table tbody tr {
+    border-bottom: 1px solid #e7e5e4;
+    transition: background-color 0.15s ease;
+}
+
+.oxytropis-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.oxytropis-table tbody tr:nth-child(even) {
+    background-color: #fafaf9;
+}
+
+.oxytropis-table tbody tr:hover {
+    background-color: #f5f5f4;
+}
+
+.oxytropis-td-feature {
+    font-weight: 600;
+    color: #292524;
+    background-color: #f5f5f4;
+    padding: 0.75rem 0.875rem;
+    border-right: 1px solid #e7e5e4;
+    vertical-align: top;
+}
+
+.oxytropis-td {
+    padding: 0.75rem 0.875rem;
+    border-right: 1px solid #f5f5f4;
+    vertical-align: top;
+}
+
+.oxytropis-td:last-child {
+    border-right: none;
+}
+
+/* Выделение строки с примерами Oxytropis */
+.oxytropis-row-highlight {
+    background-color: #ecfdf5 !important; /* emerald-50 */
+}
+
+.oxytropis-row-highlight .oxytropis-td-feature {
+    background-color: #d1fae5; /* emerald-100 */
+    color: #065f46;
+}
+
+/* Список видов в ячейке */
+.oxytropis-td-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.oxytropis-td-list-item {
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.oxytropis-td-list-item .oxytropis-bullet {
+    margin-top: 0.35rem;
+}
+
+/* Подпись внизу */
+.oxytropis-table-footer {
+    margin-top: 0.75rem;
+    text-align: right;
+    font-size: 0.75rem;
+    color: #78716c;
+}
+
+/* Адаптив под мобильные устройства (карточный вид) */
+@media (max-width: 767px) {
+    .oxytropis-table-scroll {
+        border: none;
+    }
+
+    .oxytropis-table,
+    .oxytropis-table tbody,
+    .oxytropis-table tr,
+    .oxytropis-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .oxytropis-table thead {
+        display: none;
+    }
+
+    .oxytropis-table tbody tr {
+        border: 1px solid #e7e5e4;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        background-color: #ffffff;
+    }
+
+    .oxytropis-td-feature {
+        background-color: #047857;
+        color: #ffffff;
+        border-right: none;
+        font-size: 0.875rem;
+        padding: 0.625rem 0.875rem;
+    }
+
+    .oxytropis-row-highlight .oxytropis-td-feature {
+        background-color: #065f46;
+        color: #ffffff;
+    }
+
+    .oxytropis-td {
+        border-right: none;
+        border-bottom: 1px solid #f5f5f4;
+        padding: 0.625rem 0.875rem;
+    }
+
+    .oxytropis-td:last-child {
+        border-bottom: none;
+    }
+
+    .oxytropis-td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #065f46;
+        margin-bottom: 0.25rem;
+    }
+
+    .oxytropis-table-footer {
+        text-align: left;
+    }
+}

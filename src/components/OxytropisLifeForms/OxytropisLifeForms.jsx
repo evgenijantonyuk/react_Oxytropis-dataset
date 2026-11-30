@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { LIFE_FORMS_DATA } from '../data/oxytropisLiveForm.js';
+import OxytropisLifeFormsTable from './OxytropisLifeFormsTable.jsx';
 import './OxytropisLifeForms.css';
 
 export default function OxytropisLifeForms() {
     // По умолчанию активируем первую вкладку из массива данных
     const [activeTab, setActiveTab] = useState(LIFE_FORMS_DATA[0]?.id);
+    // Состояние открытия сравнительной таблицы
+    const [isTableOpen, setIsTableOpen] = useState(false);
 
     const activeData = LIFE_FORMS_DATA.find((item) => item.id === activeTab);
 
@@ -13,12 +16,45 @@ export default function OxytropisLifeForms() {
             {/* Шапка */}
             <div className="oxytropis-header">
                 <h2 className="oxytropis-title">
-                    Жизненные формы рода <span className="oxytropis-title-latin">Oxytropis</span>
+                    <button
+                        type="button"
+                        onClick={() => setIsTableOpen((prev) => !prev)}
+                        className={`oxytropis-title-btn ${isTableOpen ? 'active' : ''}`}
+                        aria-expanded={isTableOpen}
+                        title={
+                            isTableOpen
+                                ? 'Нажмите, чтобы скрыть сравнительную таблицу'
+                                : 'Нажмите, чтобы открыть сравнительную таблицу жизненных форм'
+                        }
+                    >
+                        <span>
+                            Жизненные формы рода <span className="oxytropis-title-latin">Oxytropis</span>
+                        </span>
+                        <svg
+                            className={`oxytropis-title-chevron ${isTableOpen ? 'open' : ''}`}
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.25"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
                 </h2>
                 <p className="oxytropis-subtitle">
                     Эволюционные морфологические адаптации остролодочников к выживанию в экстремальных условиях высокогорий, степей и тундр.
                 </p>
             </div>
+
+            {/* Компонент сравнительной таблицы */}
+            {isTableOpen && (
+                <OxytropisLifeFormsTable onClose={() => setIsTableOpen(false)} />
+            )}
 
             {/* Навигационные вкладки */}
             <div className="oxytropis-tabs">
@@ -36,7 +72,6 @@ export default function OxytropisLifeForms() {
             {/* Контентная карточка */}
             {activeData && (
                 <div className="oxytropis-card">
-
                     <div className="oxytropis-image-wrapper">
                         <img
                             src={activeData.imageUrl}
@@ -76,12 +111,10 @@ export default function OxytropisLifeForms() {
                         {/* Источники */}
                         {activeData.resource && (
                             <div className="oxytropis-sources">
-                                <p className="oxytropis-adaptations-title__resource">Источник:&#32;
-                                    <span>
-                                    {activeData.resource}
-                                </span>
+                                <p className="oxytropis-adaptations-title__resource">
+                                    Источник:&#32;
+                                    <span>{activeData.resource}</span>
                                 </p>
-
                             </div>
                         )}
                     </div>
