@@ -1,5 +1,5 @@
 
-import morphology from "../dateMorphology/morphology.js";
+import morphology from "../data/morphology.js";
 import './Morphology.css';
 import ButtonUp from "../ButtonUp/ButtonUp.jsx";
 

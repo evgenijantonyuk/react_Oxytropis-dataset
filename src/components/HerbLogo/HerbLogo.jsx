@@ -1,16 +1,19 @@
-import herbLogo from '../../assets/herb-logo/herbarium_altg_altb.png'
-import './HerbLogo.css'
+import { Link } from 'react-router-dom';
+import herbLogo from '../../assets/herb-logo/herbarium_altg_altb.png';
 
-
-const HerbLogo = () => {
-
+export default function HerbLogo() {
     return (
-        <div>
-            <a href="#">
-                <img className="herb__logo" src={herbLogo} alt="Лого Гербария"/>
-            </a>
-        </div>
+        <Link
+            to="/"
+            className="header-logo header-logo--herb"
+            aria-label="На главную — Гербарий АлтГУ (ALTB)"
+            title="Гербарий Алтайского государственного университета (ALTB)"
+        >
+            <img
+                className="header-logo__img header-logo__img--round"
+                src={herbLogo}
+                alt="Гербарий АлтГУ (ALTB)"
+            />
+        </Link>
     );
-};
-
-export default HerbLogo;
+}

@@ -1,14 +1,24 @@
-import './LogoUsbs.css'
-import logoUsbs from '../../assets/logoUsbs/logo-usbs-new.png'
+import logoUsbs from '../../assets/logoUsbs/logo-usbs-new.png';
 
-function LogoUsbs() {
+export default function LogoUsbs() {
     return (
-        <div className="asu-usbs">
-            <span className="logo__text">Южно&ndash;Сибирский<br/> ботанический<br/> сад</span>
-            <a className="asu-usbs_link" href="http://ssbg.asu.ru/" target="_blank">
-                <img className="logo__usbs" src={logoUsbs} alt="Лого ЮСБС"/></a>
-        </div>
-    )
+        <a
+            className="header-logo header-logo--reverse"
+            href="http://asu.ru"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Официальный сайт Южно-Сибирского ботанического сада"
+        >
+            <span className="header-logo__text header-logo__text--right">
+                Южно-Сибирский<br />
+                ботанический<br />
+                сад
+            </span>
+            <img
+                className="header-logo__img"
+                src={logoUsbs}
+                alt="Логотип ЮСБС"
+            />
+        </a>
+    );
 }
-
-export default LogoUsbs;

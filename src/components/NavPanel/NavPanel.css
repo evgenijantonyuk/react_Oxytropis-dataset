@@ -1,133 +1,179 @@
-/* Базовые стили для сброса и навбара */
+:root {
+    --nav-height: 72px;
+    --nav-bg: #b8f8e3;
+    --nav-bg-blur: rgba(184, 248, 227, 0.92);
+    --nav-text: #1c2333;
+    --nav-accent: #047857;
+    --nav-hover-bg: rgba(4, 120, 87, 0.08);
+    --nav-active-bg: rgba(4, 120, 87, 0.14);
+}
+
 .navbar {
-    background-color: #b8f8e3;
-    color: #000;
-    height: 80px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.2rem;
     position: sticky;
     top: 0;
     z-index: 999;
-    font-family: Arial, sans-serif;
+    width: 100%;
+    height: var(--nav-height);
+    background-color: var(--nav-bg-blur);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(4, 120, 87, 0.15);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    font-family: system-ui, -apple-system, sans-serif;
 }
 
 .navbar-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100%; /* Растягиваем контейнер на всю высоту */
     max-width: 1200px;
-    width: 100%;
-    padding: 0 24px;
-}
-
-.navbar-logo a {
-    color: #000;
-    text-decoration: none;
-    font-size: 2rem;
-    font-weight: bold;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
 .navbar-links {
     display: flex;
-    list-style: none;
     align-items: center;
-    height: 100%; /* ФИКС: задаем высоту для ul, чтобы li понимал, от чего брать 100% */
+    height: 100%;
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
-.navbar-links li {
-    padding: 0;
+.navbar-item {
+    height: 100%;
+}
+
+.navbar-link {
+    position: relative;
     display: flex;
     align-items: center;
-    height: 100%; /* Пункт занимает 80px высоты */
-}
-
-/* ФИКС: Стилизуем ссылки напрямую и через селектор для React-компонента */
-.navbar-links a,
-.navbar-links > li > a {
-    display: flex !important; /* Гарантируем флекс-контейнер для ссылки */
-    align-items: center;
     justify-content: center;
-    padding: 0 16px;
-    height: 100% !important; /* Принудительно растягиваем на всю высоту li */
-    width: 100%;
-    color: #000;
+    height: 100%;
+    padding: 0 18px;
+    color: var(--nav-text);
+    font-size: 1rem;
+    font-weight: 500;
     text-decoration: none;
-    transition: all 0.3s ease;
-    box-sizing: border-box;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.navbar-links a:hover {
-    color: #808080;
-    background-color: rgba(0, 0, 0, 0.03); /* Подсветка зоны при наведении */
+/* Нижняя полоска-индикатор при наведении и на активной вкладке */
+.navbar-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 3px;
+    background-color: var(--nav-accent);
+    border-radius: 3px 3px 0 0;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
 }
 
-/* Стили для кнопки бургера */
+.navbar-link:hover {
+    color: var(--nav-accent);
+    background-color: var(--nav-hover-bg);
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+    transform: scaleX(1);
+}
+
+.navbar-link.active {
+    color: var(--nav-accent);
+    font-weight: 600;
+    background-color: var(--nav-active-bg);
+}
+
+.navbar-link:focus-visible {
+    outline: 2px solid var(--nav-accent);
+    outline-offset: -4px;
+}
+
+/* Кнопка бургера (сброс стандартных стилей button) */
 .navbar-toggle {
     display: none;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-toggle:hover {
+    background-color: var(--nav-hover-bg);
+}
+
+.navbar-toggle:focus-visible {
+    outline: 2px solid var(--nav-accent);
 }
 
 .navbar-toggle .bar {
-    width: 25px;
-    height: 3px;
-    background-color: #000;
-    margin: 4px 0;
-    transition: all 0.3s ease;
+    width: 24px;
+    height: 2.5px;
+    background-color: var(--nav-text);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
 }
 
-@media screen and (max-width: 950px) {
+/* Адаптив для планшетов и смартфонов */
+@media screen and (max-width: 960px) {
     .navbar-container {
-        justify-content: end;
-    }
-
-    .navbar-links {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        height: calc(100vh - 80px); /* Высота выпадающего меню под размер экрана */
-        position: absolute;
-        top: 80px; /* Привязка строго под навбаром */
-        left: -100%;
-        opacity: 1;
-        transition: all 0.5s ease;
-        background: #b8f8e3;
-    }
-
-    /* Показываем меню, если добавлен класс active */
-    .navbar-links.active {
-        left: 0;
-        opacity: 1;
-        z-index: 1;
-    }
-
-    .navbar-links li {
-        padding: 0;
-        width: 100%;
-        height: auto; /* На мобилках li подстраивается под размер ссылки */
-        text-align: center;
-    }
-
-    .navbar-links a,
-    .navbar-links > li > a {
-        display: block !important; /* На мобильных превращаем в блок */
-        padding: 20px 0;
-        width: 100%;
-        height: auto !important;
+        justify-content: flex-end;
     }
 
     .navbar-toggle {
         display: flex;
     }
 
-    /* Анимация превращения бургера в крестик */
+    .navbar-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        height: calc(100dvh - var(--nav-height));
+        background-color: var(--nav-bg);
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .navbar-links.active {
+        transform: translateX(0);
+    }
+
+    .navbar-item {
+        height: auto;
+        border-bottom: 1px solid rgba(4, 120, 87, 0.1);
+    }
+
+    .navbar-link {
+        justify-content: center;
+        height: auto;
+        padding: 18px 24px;
+        font-size: 1.1rem;
+    }
+
+    .navbar-link::after {
+        display: none;
+    }
+
+    /* Анимация бургера в крестик */
     .navbar-toggle.open .bar:nth-child(1) {
-        transform: translateY(11px) rotate(45deg);
+        transform: translateY(7.5px) rotate(45deg);
     }
 
     .navbar-toggle.open .bar:nth-child(2) {
@@ -135,6 +181,6 @@
     }
 
     .navbar-toggle.open .bar:nth-child(3) {
-        transform: translateY(-11px) rotate(-45deg);
+        transform: translateY(-7.5px) rotate(-45deg);
     }
 }

@@ -1,19 +1,24 @@
-
-import './LogoAsu.css'
 import logoAsu from '../../assets/logoAsu/logo_Asu.png';
 
-
-function LogoAsu() {
-
+export default function LogoAsu() {
     return (
-        <div>
-            <div className="asu-usbs">
-                <a className="asu-usbs_link" href="https://www.asu.ru/" target="_blank">
-                    <img className="logo__asu" src={logoAsu} alt="Лого АлтГУ"/></a>
-                <span className="logo__text">Алтайский<br/> государственный<br/> университет</span>
-            </div>
-        </div>
-    )
+        <a
+            className="header-logo"
+            href="https://asu.ru"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Официальный сайт Алтайского государственного университета"
+        >
+            <img
+                className="header-logo__img"
+                src={logoAsu}
+                alt="Логотип АлтГУ"
+            />
+            <span className="header-logo__text">
+                Алтайский<br />
+                государственный<br />
+                университет
+            </span>
+        </a>
+    );
 }
-
-export default LogoAsu;
