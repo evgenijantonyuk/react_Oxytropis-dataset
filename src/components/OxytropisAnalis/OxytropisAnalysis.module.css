@@ -2,23 +2,25 @@
 
 .container {
     max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
     background-color: #fbf7f7;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
-.species-list {
+.species-list,
+.species-list__text-tab,
+.species__list {
     padding: 0 15px;
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .species-list__text-tab {
-    padding: 0 15px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-}
-
-.species__list {
-    padding: 0 15px;
 }
 
 .main__content {
@@ -26,30 +28,35 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    box-sizing: border-box;
 }
 
 /* Шапка компонента */
 .header {
-    padding: 20px;
+    padding: clamp(14px, 3vw, 24px);
     background-color: #ffffff;
     margin-bottom: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-sizing: border-box;
 }
 
 .species__title {
-    margin: 0;
+    margin: 0 0 12px 0;
+    padding-top: 6px;
     text-align: center;
-    margin-bottom: 15px;
-    padding-top: 15px;
     font-weight: 700;
-    font-size: 24px;
+    font-size: clamp(18px, 2.8vw, 24px);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
 .header__subtitle {
     text-align: center;
     color: #666;
-    font-size: 14px;
+    font-size: clamp(13px, 1.8vw, 14px);
+    line-height: 1.4;
     margin: 0;
 }
 
@@ -57,16 +64,18 @@
 
 .species-list__controls {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
     align-items: stretch;
     margin-bottom: 20px;
+    padding: 0 15px;
     width: 100%;
     box-sizing: border-box;
 }
 
 .analysis-tab-btn {
-    flex: 1;
-    padding: 12px 20px;
+    flex: 1 1 180px;
+    padding: 12px 16px;
     text-align: center;
     background-color: transparent;
     color: #000;
@@ -78,6 +87,7 @@
     font-size: 15px;
     font-weight: bold;
     white-space: nowrap;
+    box-sizing: border-box;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -102,7 +112,7 @@
 
 .search-input {
     width: 100%;
-    padding: 15px;
+    padding: 14px 16px;
     background-color: transparent;
     border: 1px solid #6b6375;
     border-radius: 4px;
@@ -111,13 +121,13 @@
     font-family: inherit;
     font-size: 16px;
     text-align: left;
-    text-indent: 15px;
 }
 
 .analysis-systems-container {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
+    gap: 12px;
     margin-bottom: 25px;
 }
 
@@ -132,6 +142,7 @@
     border-radius: 4px;
     font-family: inherit;
     font-size: 14px;
+    box-sizing: border-box;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -144,13 +155,14 @@
 /* Кнопки переключения таблиц */
 .table-nav-container {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 15px;
 }
 
 .table-nav-btn {
-    padding: 6px 12px;
+    padding: 8px 14px;
     cursor: pointer;
     background-color: #eee;
     color: #000;
@@ -158,6 +170,7 @@
     border-radius: 4px;
     font-family: inherit;
     font-size: 13px;
+    font-weight: 500;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -173,90 +186,105 @@
 }
 
 .genus-title {
-    font-size: 20px;
+    font-size: clamp(16px, 2.5vw, 20px);
     margin: 0 0 10px 0;
-    display: flex;
-    justify-content: center;
+    text-align: center;
     font-weight: 700;
     text-transform: uppercase;
+    line-height: 1.3;
 }
 
 .genus__description {
-    margin: 0 0 3px;
+    margin: 0 0 6px;
     text-indent: 30px;
-    line-height: 1.3;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
-/* Очищенное описание аннотации без отступа */
+/* Очищенное описание без красной строки */
 .genus__description_clean {
-    margin: 0 0 3px;
+    margin: 0 0 8px;
     text-indent: 0;
-    line-height: 1.3;
+    line-height: 1.45;
+    font-size: 14.5px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
-/* Текст Введения и Методов (Размер 14px, без отступа) */
+/* Текст Введения и Методов */
 .genus__description_intro {
-    margin: 0 0 3px;
+    margin: 0 0 6px;
     text-indent: 0;
-    line-height: 1.3;
+    line-height: 1.45;
     font-size: 14px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
-/* Первый абзац блока причин (Размер 14px, без отступа, полужирный) */
+/* Первый абзац блока причин */
 .genus__description_leading {
     margin: 0 0 10px 0;
     text-indent: 0;
-    line-height: 1.3;
+    line-height: 1.45;
     font-size: 14px;
     font-weight: 500;
 }
 
-/* Второй абзац блока причин (Размер 14px, без отступа, нижний отступ 10px) */
+/* Второй абзац блока причин и подзаголовки таксонов */
 .genus__description_subtitle {
     margin: 0 0 10px 0;
     text-indent: 0;
-    line-height: 1.3;
+    line-height: 1.45;
     font-size: 14px;
 }
 
 .subgenus__title {
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
     text-align: left;
     font-weight: 700;
+    font-size: clamp(16px, 2.2vw, 18px);
+    line-height: 1.35;
     color: #000000;
     text-transform: uppercase;
     font-style: italic;
+    overflow-wrap: break-word;
 }
 
 .species__section-name {
     font-weight: 700;
     font-style: italic;
     color: #000000;
-    font-size: 18px;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.35;
     display: block;
-    margin-bottom: 10px;
+    margin: 14px 0 10px 0;
+    overflow-wrap: break-word;
 }
 
 /* ================= Species Cards (Blocks) ================== */
 
 .species__block {
     margin: 0 0 15px 0;
-    padding: 1.5rem 1.5rem 1.5rem 30px;
+    padding: clamp(14px, 2.5vw, 24px) clamp(14px, 2.5vw, 24px) clamp(14px, 2.5vw, 24px) clamp(18px, 3vw, 30px);
     text-indent: 0;
     background-color: #ffffff;
     border: 1px solid #dcdfe3;
     border-radius: 10px;
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     box-shadow: 0 4px 20px rgba(44, 62, 80, 0.03);
 }
 
-.species__block:hover {
-    transform: translateY(-2px);
-    border-color: #4a6572;
-    box-shadow: 0 10px 25px rgba(44, 62, 80, 0.06);
-    background-color: rgba(79, 70, 229, 0.10);
+@media (hover: hover) {
+    .species__block:hover {
+        transform: translateY(-2px);
+        border-color: #4a6572;
+        box-shadow: 0 10px 25px rgba(44, 62, 80, 0.06);
+        background-color: rgba(79, 70, 229, 0.05);
+    }
 }
 
 .species__block::before {
@@ -271,10 +299,10 @@
     transition: opacity 0.3s ease;
 }
 
-/* Самостоятельный класс для выделенного блока причин */
+/* Выделенный блок причин */
 .species__block_highlighted {
     margin: 0 0 15px 0;
-    padding: 15px 20px;
+    padding: clamp(14px, 2.5vw, 18px) clamp(14px, 2.5vw, 20px);
     background-color: #fcfcfc;
     border-left: 4px solid #4a6572;
     border-top: 1px solid #dcdfe3;
@@ -283,15 +311,16 @@
     border-radius: 10px;
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
     box-shadow: 0 4px 20px rgba(44, 62, 80, 0.03);
 }
 
-/* Заголовок секции внутри выделенного блока */
 .species__section_title {
     font-weight: 700;
     font-style: italic;
     color: #4a6572;
-    font-size: 18px;
+    font-size: clamp(16px, 2.2vw, 18px);
+    line-height: 1.35;
     display: block;
     margin-bottom: 12px;
 }
@@ -305,24 +334,26 @@
     padding-left: 20px;
     margin: 0 0 15px 0;
     font-size: 14px;
+    line-height: 1.45;
     color: #333;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     list-style-type: disc;
 }
 
 /* Сетка для Введения и Методов */
 .text-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
 }
 
 /* Описание в интерактиве объема */
 .viz-description {
     text-align: center;
     font-size: 14px;
+    line-height: 1.4;
     color: #555;
     margin-bottom: 20px;
 }
@@ -331,7 +362,7 @@
 .viz-scale-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
 }
 
 .viz-scale-item {
@@ -343,21 +374,25 @@
 
 .viz-scale-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     margin-bottom: 8px;
 }
 
 .viz-scale-title {
     font-size: 15px;
+    line-height: 1.3;
 }
 
 .viz-scale-badge {
     font-weight: bold;
-    margin-left: auto;
     background-color: #e2e8f0;
     padding: 2px 8px;
     border-radius: 4px;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 .viz-progress-bg {
@@ -385,18 +420,35 @@
 
 .viz-scale-text {
     font-size: 13px;
+    line-height: 1.4;
     color: #666;
-    margin-top: 6px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* Разделитель подродов внутри вкладки «Таксономия» */
+.conspectus-group {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.conspectus-group:first-of-type {
+    border-top: none;
+    padding-top: 0;
 }
 
 /* ================== Таблицы данных =================================== */
 
 .table-wrapper {
+    width: 100%;
     overflow-x: auto;
     background-color: #fff;
     padding: 15px;
     border-radius: 8px;
     border: 1px solid #dcdfe3;
+    box-sizing: border-box;
+    margin-bottom: 10px;
 }
 
 .data-table {
@@ -410,7 +462,7 @@
 
 .data-table__t2,
 .data-table__t3 {
-    font-size: 12px;
+    font-size: 12.5px;
 }
 
 .data-table tr {
@@ -423,31 +475,31 @@
     text-align: left;
 }
 
-/* ================== Интеграция группировки таблиц =================== */
-
-.data-table__t3 td {
-    vertical-align: top; /* Базовое выравнивание всех ячеек верхнее */
+/* Группировка ячеек с rowSpan */
+.data-table__t3 td,
+.data-table__t2 td {
+    vertical-align: top;
 }
 
-/* Специфический стиль для первой объединенной ячейки подрода */
-.data-table__t3 td[rowspan] {
-    vertical-align: middle; /* Текст клады встает ровно по центру объединенной области */
+.data-table__t3 td[rowspan],
+.data-table__t2 td[rowspan] {
+    vertical-align: middle;
     text-align: center;
     background-color: #fcfcfc;
     border-right: 1px solid #dcdfe3;
 }
 
-
-.data-table th, 
+.data-table th,
 .data-table td {
     padding: 10px;
+    line-height: 1.4;
 }
 
 .data-table__t2 th,
 .data-table__t2 td,
 .data-table__t3 th,
 .data-table__t3 td {
-    padding: 8px;
+    padding: 8px 10px;
 }
 
 .th__center,
@@ -466,7 +518,7 @@
 
 .td__italic-green {
     font-style: italic;
-    color: green;
+    color: #2e7d32;
 }
 
 .td__blue-bold {
@@ -475,7 +527,7 @@
 }
 
 .td__green-bold {
-    color: green;
+    color: #2e7d32;
     font-weight: bold;
 }
 
@@ -488,52 +540,94 @@
 }
 
 .status-badge {
+    display: inline-block;
     background-color: #eee;
-    padding: 2px 6px;
+    padding: 3px 8px;
     border-radius: 4px;
     font-size: 11px;
+    font-weight: 500;
 }
 
 /* ================== Media Queries (Адаптив) =================================== */
-@media screen and (max-width: 720px) {
+
+/* Планшеты и небольшие экраны (до 900px) */
+@media screen and (max-width: 900px) {
     .species-list__controls {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
 
     .analysis-tab-btn {
         width: 100%;
-        padding: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Смартфоны и узкие экраны (до 720px) */
+@media screen and (max-width: 720px) {
+    .species-list,
+    .species-list__text-tab,
+    .species__list,
+    .species-list__controls {
+        padding: 0 10px;
+    }
+
+    .species-list__text-tab {
+        gap: 14px;
+    }
+
+    .header {
+        margin-bottom: 14px;
+        border-radius: 8px;
     }
 
     .analysis-systems-container {
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
     }
 
     .system-toggle-btn {
         width: 100%;
+        padding: 10px 14px;
+    }
+
+    .table-nav-container {
+        width: 100%;
+    }
+
+    .table-nav-btn {
+        flex: 1;
+        text-align: center;
     }
 
     .species__block {
-        padding: 15px 15px 15px 20px;
+        padding: 14px 14px 14px 18px;
+        margin-bottom: 12px;
     }
 
     .species__block_highlighted {
-        padding: 15px 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
     }
 
-    .species-list {
-        padding: 0 10px;
+    .genus__description {
+        text-indent: 18px;
     }
 
-    .species__title {
-        font-size: 20px;
+    .genus__description_clean,
+    .genus__description_intro,
+    .genus__description_leading,
+    .genus__description_subtitle,
+    .block_list {
+        font-size: 13.5px;
     }
-    /* Адаптация таблицы */
+
+    /* Адаптация ВСЕХ таблиц в карточки на мобильных устройствах */
     .table-wrapper {
         overflow-x: visible;
-        padding: 10px;
+        padding: 0;
         background-color: transparent;
         border: none;
     }
@@ -560,6 +654,7 @@
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
 
+    /* Заголовок группы для таблиц с rowSpan */
     .data-table td[rowspan].td__group-header {
         display: block;
         width: calc(100% + 24px);
@@ -573,6 +668,7 @@
         font-size: 14px;
     }
 
+    /* Строки внутри карточки */
     .data-table td:not([rowspan]) {
         display: flex;
         justify-content: space-between;
@@ -598,9 +694,14 @@
         max-width: 45%;
     }
 
+    /* Длинные текстовые ячейки (включая таблицы из вкладки «Таксономия») */
     .data-table td[data-label="Представители"],
     .data-table td[data-label="Видовой состав"],
-    .data-table td[data-label="Изменения"] {
+    .data-table td[data-label="Изменения"],
+    .data-table td[data-label="Секции"],
+    .data-table td[data-label="По Бунге"],
+    .data-table td[data-label="Вывод"],
+    .data-table td[data-label="Число таксонов"] {
         flex-direction: column;
         align-items: flex-start;
         text-align: left;
@@ -609,11 +710,46 @@
 
     .data-table td[data-label="Представители"]::before,
     .data-table td[data-label="Видовой состав"]::before,
-    .data-table td[data-label="Изменения"]::before {
+    .data-table td[data-label="Изменения"]::before,
+    .data-table td[data-label="Секции"]::before,
+    .data-table td[data-label="По Бунге"]::before,
+    .data-table td[data-label="Вывод"]::before,
+    .data-table td[data-label="Число таксонов"]::before {
         max-width: 100%;
     }
 
     .td__center {
         text-align: right;
+    }
+}
+
+/* Очень узкие смартфоны (до 420px) */
+@media screen and (max-width: 420px) {
+    .species-list__controls {
+        grid-template-columns: 1fr;
+    }
+
+    .viz-scale-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .viz-scale-badge {
+        margin-left: 0;
+    }
+
+    .data-table td:not([rowspan]) {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 3px;
+    }
+
+    .data-table td:not([rowspan])::before {
+        max-width: 100%;
+    }
+
+    .td__center {
+        text-align: left;
     }
 }
